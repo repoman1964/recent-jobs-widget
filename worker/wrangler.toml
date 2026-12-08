@@ -1,0 +1,25 @@
+# The Recent Jobs widget's Worker (worker.js). NOT deployed yet: the hosts and routes below are an open decision
+# (docs/split-plan.md, "Open decisions"). Until then w.callcatcher.site is still served by CallCatcher's preview Worker.
+name = "recent-jobs-widget"
+main = "worker.js"
+compatibility_date = "2026-10-08"
+
+# widgets/{slug}/ per customer, _owners/, _uploads/, _domains/, _takedown/. Must match config.js BUCKET.
+# Create once: npx wrangler r2 bucket create recent-jobs-widget
+[[r2_buckets]]
+binding = "STORE"
+bucket_name = "recent-jobs-widget"
+
+[observability]
+enabled = true
+
+# Jobs owners post from their phone tool (/p/{token}) go to this webhook, which inserts the job_uploads row queue.mjs works.
+# The shared secret is a Worker secret: npx wrangler secret put JOB_WEBHOOK_SECRET (from worker/).
+[vars]
+JOB_WEBHOOK_URL = ""
+
+# Routes are left out on purpose until the domain is decided. With w.callcatcher.site kept, this would be:
+#   [[routes]]
+#   pattern = "w.callcatcher.site/*"
+#   zone_name = "callcatcher.site"
+# (a more specific route than CallCatcher's "*/*", so it wins). Customers' jobs domains need more thought: see the split plan.

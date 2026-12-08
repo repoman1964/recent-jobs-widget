@@ -1,0 +1,21 @@
+{
+  "name": "recent-jobs-widget",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test widget/*.test.mjs",
+    "queue": "node queue.mjs",
+    "dev": "cd worker && wrangler dev",
+    "deploy": "cd worker && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.132.0",
+    "pg": "^8.16.0",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.4",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
